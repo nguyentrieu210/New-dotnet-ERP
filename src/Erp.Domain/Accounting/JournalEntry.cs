@@ -32,8 +32,10 @@ public sealed class JournalEntry : AggregateRoot
         if (Status != JournalEntryStatus.Draft)
             throw new InvalidOperationException("Only draft journal entries can be edited.");
 
-        if (string.IsNullOrWhiteSpace(debit.Currency) || string.IsNullOrWhiteSpace(credit.Currency))
-            throw new ArgumentException("Currency is required for both sides of a journal line.");
+        if (string.IsNullOrWhiteSpace(debit.Currency))
+            throw new ArgumentException("Debit currency is required.", nameof(debit));
+        if (string.IsNullOrWhiteSpace(credit.Currency))
+            throw new ArgumentException("Credit currency is required.", nameof(credit));
 
         if (!string.Equals(debit.Currency, credit.Currency, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Debit and credit must use the same currency.");
@@ -44,8 +46,10 @@ public sealed class JournalEntry : AggregateRoot
         if (string.IsNullOrWhiteSpace(accountCode))
             throw new ArgumentException("Account code is required.", nameof(accountCode));
 
-        if (debit.Amount < 0 || credit.Amount < 0)
-            throw new ArgumentOutOfRangeException(nameof(debit), "Debit and credit cannot be negative.");
+        if (debit.Amount < 0)
+            throw new ArgumentOutOfRangeException(nameof(debit), "Debit cannot be negative.");
+        if (credit.Amount < 0)
+            throw new ArgumentOutOfRangeException(nameof(credit), "Credit cannot be negative.");
 
         if (debit.Amount > 0 && credit.Amount > 0)
             throw new InvalidOperationException("A journal line cannot contain both debit and credit.");
