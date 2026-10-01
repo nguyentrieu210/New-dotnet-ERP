@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>NewDotnetErp.Application</AssemblyName>
+    <RootNamespace>NewDotnetErp.Application</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Erp.Domain/Erp.Domain.csproj" />
+  </ItemGroup>
+</Project>
