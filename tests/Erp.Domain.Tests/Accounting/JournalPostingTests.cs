@@ -13,7 +13,7 @@ public sealed class JournalPostingTests
     }
 
     [Fact]
-    public void Posting_locks_lines_and_emits_one_event()
+    public void PostingLocksLinesAndEmitsOneEvent()
     {
         var entry = BalancedEntry();
         entry.Post();
@@ -27,7 +27,7 @@ public sealed class JournalPostingTests
     }
 
     [Fact]
-    public void Failed_post_has_no_state_or_event_side_effects()
+    public void FailedPostHasNoStateOrEventSideEffects()
     {
         var entry = JournalEntry.Create(new DateOnly(2026, 10, 1), "Unbalanced");
         entry.AddLine("111", new Money(100m, "VND"), Money.Zero());
@@ -42,7 +42,7 @@ public sealed class JournalPostingTests
     }
 
     [Fact]
-    public void Reversal_swaps_sides_without_editing_original_lines()
+    public void ReversalSwapsSidesWithoutEditingOriginalLines()
     {
         var entry = BalancedEntry();
         entry.Post();
@@ -66,7 +66,7 @@ public sealed class JournalPostingTests
     }
 
     [Fact]
-    public void Invalid_reversal_does_not_cancel_original()
+    public void InvalidReversalDoesNotCancelOriginal()
     {
         var entry = BalancedEntry();
         entry.Post();
@@ -78,7 +78,7 @@ public sealed class JournalPostingTests
     }
 
     [Fact]
-    public void Draft_cannot_be_reversed()
+    public void DraftCannotBeReversed()
     {
         var entry = BalancedEntry();
         Assert.Throws<InvalidOperationException>(() => entry.Reverse(new DateOnly(2026, 10, 2), "Invalid"));
@@ -90,7 +90,7 @@ public sealed class JournalPostingTests
     [InlineData("", "VND")]
     [InlineData("VND", "")]
     [InlineData("VND", "USD")]
-    public void Invalid_line_currency_leaves_no_lines(string debitCurrency, string creditCurrency)
+    public void InvalidLineCurrencyLeavesNoLines(string debitCurrency, string creditCurrency)
     {
         var entry = JournalEntry.Create(new DateOnly(2026, 10, 1), "Currency validation");
         var error = Record.Exception(() => entry.AddLine("111", new Money(100m, debitCurrency), Money.Zero(creditCurrency)));
@@ -100,7 +100,7 @@ public sealed class JournalPostingTests
     }
 
     [Fact]
-    public void Different_currency_on_a_later_line_is_rejected()
+    public void DifferentCurrencyOnALaterLineIsRejected()
     {
         var entry = JournalEntry.Create(new DateOnly(2026, 10, 1), "Mixed currency");
         entry.AddLine("111", new Money(100m, "VND"), Money.Zero());

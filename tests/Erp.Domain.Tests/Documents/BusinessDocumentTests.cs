@@ -8,7 +8,7 @@ public sealed class BusinessDocumentTests
         : BusinessDocument(companyId, number);
 
     [Fact]
-    public void New_document_starts_as_draft()
+    public void NewDocumentStartsAsDraft()
     {
         var document = new TestDocument(Guid.NewGuid(), "SO-0001");
 
@@ -17,7 +17,7 @@ public sealed class BusinessDocumentTests
     }
 
     [Fact]
-    public void Submit_then_cancel_follows_lifecycle()
+    public void SubmitThenCancelFollowsLifecycle()
     {
         var document = new TestDocument(Guid.NewGuid(), "SO-0001");
 
@@ -36,7 +36,7 @@ public sealed class BusinessDocumentTests
     }
 
     [Fact]
-    public void Draft_cannot_be_cancelled()
+    public void DraftCannotBeCancelled()
     {
         var document = new TestDocument(Guid.NewGuid(), "SO-0001");
 
